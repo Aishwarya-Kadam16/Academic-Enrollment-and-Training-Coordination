@@ -5,6 +5,7 @@ import com.academic.academicenrollment.dto.StudentRequestDTO;
 import com.academic.academicenrollment.dto.StudentResponseDTO;
 import com.academic.academicenrollment.entity.Student;
 import com.academic.academicenrollment.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +25,7 @@ public class StudentController
     }
 
     @PostMapping
-    public ResponseEntity<StudentResponseDTO> saveStudent(@RequestBody StudentRequestDTO studentRequestDTO)
+    public ResponseEntity<StudentResponseDTO> saveStudent(@Valid  @RequestBody StudentRequestDTO studentRequestDTO)
     {
         Student student1 = studentService.registerStudent(studentRequestDTO);
 
@@ -66,7 +67,7 @@ public class StudentController
     }
 
     @PutMapping("/update/{studentId}")
-    public ResponseEntity<StudentResponseDTO> updateStudentById(@RequestBody StudentRequestDTO studentRequestDTO,
+    public ResponseEntity<StudentResponseDTO> updateStudentById(@Valid @RequestBody StudentRequestDTO studentRequestDTO,
                                                      @PathVariable int studentId)
     {
         Student student = studentService.updateStudent(studentRequestDTO,studentId);
