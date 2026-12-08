@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.StudentRequestDTO;
 import com.academic.academicenrollment.entity.Student;
 import com.academic.academicenrollment.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,14 @@ public class StudentService
         this.studentRepository = studentRepository;
     }
 
-    public Student registerStudent(Student student)
+    public Student registerStudent(StudentRequestDTO studentRequestDTO)
     {
+        Student student = new Student();
+        student.setName(studentRequestDTO.getName());
+        student.setEmail(studentRequestDTO.getEmail());
+        student.setPhoneNumber(studentRequestDTO.getPhoneNumber());
+        student.setEducationBackground(studentRequestDTO.getEducationBackground());
+        student.setStudentStatus("PENDING");
         return studentRepository.save(student);
     }
 
@@ -32,46 +39,46 @@ public class StudentService
         return studentRepository.findAll();
     }
 
-    public Student updateStudent(Student  student, Integer studentId)
+    public Student updateStudent(StudentRequestDTO studentRequestDTO, Integer studentId)
     {
         Optional<Student> optionalStudent;
         optionalStudent = studentRepository.findById(studentId);
 
         Student existingStudent = optionalStudent.orElseThrow();
 
-        existingStudent.setName(student.getName());
-        existingStudent.setPhoneNumber(student.getPhoneNumber());
-        existingStudent.setEmail(student.getEmail());
-        existingStudent.setEducationBackground(student.getEducationBackground());
+        existingStudent.setName(studentRequestDTO.getName());
+        existingStudent.setPhoneNumber(studentRequestDTO.getPhoneNumber());
+        existingStudent.setEmail(studentRequestDTO.getEmail());
+        existingStudent.setEducationBackground(studentRequestDTO.getEducationBackground());
 
         return studentRepository.save(existingStudent);
     }
 
-    public Student patchStudent(Student student , Integer studentId)
+    public Student patchStudent(StudentRequestDTO studentRequestDTO , Integer studentId)
     {
         Optional<Student> optionalStudent;
         optionalStudent = studentRepository.findById(studentId);
 
         Student existingStudent = optionalStudent.orElseThrow();
 
-        if(student.getName() != null)
+        if(studentRequestDTO.getName() != null)
         {
-            existingStudent.setName(student.getName());
+            existingStudent.setName(studentRequestDTO.getName());
         }
 
-        if(student.getPhoneNumber() != null)
+        if(studentRequestDTO.getPhoneNumber() != null)
         {
-            existingStudent.setPhoneNumber(student.getPhoneNumber());
+            existingStudent.setPhoneNumber(studentRequestDTO.getPhoneNumber());
         }
 
-        if(student.getEmail() != null)
+        if(studentRequestDTO.getEmail() != null)
         {
-            existingStudent.setEmail(student.getEmail());
+            existingStudent.setEmail(studentRequestDTO.getEmail());
         }
 
-        if(student.getEducationBackground() != null)
+        if(studentRequestDTO.getEducationBackground() != null)
         {
-            existingStudent.setEducationBackground(student.getEducationBackground());
+            existingStudent.setEducationBackground(studentRequestDTO.getEducationBackground());
         }
 
         return studentRepository.save(existingStudent);
