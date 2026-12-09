@@ -19,10 +19,10 @@ public class BatchController
         this.batchService = batchService;
     }
 
-    @PostMapping
-    public ResponseEntity<Batch> registerBatch(@RequestBody Batch batch)
+    @PostMapping("/post/{courseId}")
+    public ResponseEntity<Batch> registerBatch(@RequestBody Batch batch,@PathVariable Integer courseId)
     {
-        Batch batch1 = batchService.createBatch(batch );
+        Batch batch1 = batchService.createBatch(batch, courseId );
         return ResponseEntity.status(HttpStatus.CREATED).body(batch1);
     }
 

@@ -1,7 +1,9 @@
 package com.academic.academicenrollment.service;
 
 import com.academic.academicenrollment.entity.Batch;
+import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.repository.BatchRepository;
+import com.academic.academicenrollment.repository.CourseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,14 +13,18 @@ import java.util.Optional;
 public class BatchService
 {
     private BatchRepository batchRepository;
+    private CourseRepository courseRepository;
 
-    public BatchService(BatchRepository batchRepository)
+    public BatchService(BatchRepository batchRepository,CourseRepository courseRepository)
     {
         this.batchRepository = batchRepository;
+        this.courseRepository = courseRepository;
     }
 
-    public Batch createBatch(Batch batch)
+    public Batch createBatch(Batch batch, Integer courseId)
     {
+        Course course = courseRepository.findById(courseId).orElseThrow();
+        batch.setCourse(course);
         batch.setBatchStatus("UPCOMING");
 
         return batchRepository.save(batch);
