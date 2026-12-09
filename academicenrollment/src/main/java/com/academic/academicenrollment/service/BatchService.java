@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.BatchRequestDTO;
 import com.academic.academicenrollment.entity.Batch;
 import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.repository.BatchRepository;
@@ -21,12 +22,23 @@ public class BatchService
         this.courseRepository = courseRepository;
     }
 
-    public Batch createBatch(Batch batch, Integer courseId)
+    public Batch createBatch(BatchRequestDTO batchRequestDTO, Integer courseId)
     {
+        Batch batch = new Batch();
         Course course = courseRepository.findById(courseId).orElseThrow();
-        batch.setCourse(course);
+
         batch.setBatchStatus("UPCOMING");
 
+        batch.setBatchName(batchRequestDTO.getBatchName());
+        batch.setBatchSlot(batchRequestDTO.getBatchSlot());
+        batch.setStartTime(batchRequestDTO.getStartTime());
+        batch.setEndTime(batchRequestDTO.getEndTime());
+        batch.setStartDate(batchRequestDTO.getStartDate());
+        batch.setEndDate(batchRequestDTO.getEndDate());
+        batch.setMaximumSeatCapacity(batchRequestDTO.getMaximumSeatCapacity());
+        batch.setSeatAvailability(batchRequestDTO.getSeatAvailability());
+        batch.setFeeAmount(batchRequestDTO.getFeeAmount());
+        batch.setCourse(course);
         return batchRepository.save(batch);
     }
 
@@ -64,7 +76,7 @@ public class BatchService
         }
     }
 
-    public Batch updateBatchFields(Batch batch, Integer batchId)
+    public Batch updateBatchFields(BatchRequestDTO batchRequestDTO, Integer batchId)
     {
         Optional<Batch > optionalBatch;
         optionalBatch = batchRepository.findById(batchId);
@@ -73,52 +85,57 @@ public class BatchService
 
         if(existingBatch.getBatchStatus().equals("UPCOMING"))
         {
-            if(batch.getStartDate() != null)
+            if(batchRequestDTO.getStartDate() != null)
             {
-                existingBatch.setStartDate(batch.getStartDate());
+                existingBatch.setStartDate(batchRequestDTO.getStartDate());
             }
 
-            if(batch.getEndDate() != null)
+            if(batchRequestDTO.getEndDate() != null)
             {
-                existingBatch.setEndDate(batch.getEndDate());
+                existingBatch.setEndDate(batchRequestDTO.getEndDate());
             }
 
-            if(batch.getBatchSlot() != null)
+            if(batchRequestDTO.getBatchSlot() != null)
             {
-                existingBatch.setBatchSlot(batch.getBatchSlot());
+                existingBatch.setBatchSlot(batchRequestDTO.getBatchSlot());
             }
 
-            if(batch.getMaximumSeatCapacity() != null)
+            if(batchRequestDTO.getMaximumSeatCapacity() != null)
             {
-                existingBatch.setMaximumSeatCapacity(batch.getMaximumSeatCapacity());
+                existingBatch.setMaximumSeatCapacity(batchRequestDTO.getMaximumSeatCapacity());
+            }
+
+            if(batchRequestDTO.getFeeAmount() != null)
+            {
+                existingBatch.setFeeAmount(batchRequestDTO.getFeeAmount());
             }
         }
 
         if(existingBatch.getBatchStatus().equals("ONGOING"))
         {
-            if(batch.getEndDate() != null)
+            if(batchRequestDTO.getEndDate() != null)
             {
-                existingBatch.setEndDate(batch.getEndDate());
+                existingBatch.setEndDate(batchRequestDTO.getEndDate());
             }
 
-            if(batch.getStartTime() != null)
+            if(batchRequestDTO.getStartTime() != null)
             {
-                existingBatch.setStartTime(batch.getStartTime());
+                existingBatch.setStartTime(batchRequestDTO.getStartTime());
             }
 
-            if(batch.getEndTime() != null)
+            if(batchRequestDTO.getEndTime() != null)
             {
-                existingBatch.setEndTime(batch.getEndTime());
+                existingBatch.setEndTime(batchRequestDTO.getEndTime());
             }
 
-            if(batch.getBatchSlot() != null)
+            if(batchRequestDTO.getBatchSlot() != null)
             {
-                existingBatch.setBatchSlot(batch.getBatchSlot());
+                existingBatch.setBatchSlot(batchRequestDTO.getBatchSlot());
             }
 
-            if(batch.getMaximumSeatCapacity() != null)
+            if(batchRequestDTO.getMaximumSeatCapacity() != null)
             {
-                existingBatch.setMaximumSeatCapacity(batch.getMaximumSeatCapacity());
+                existingBatch.setMaximumSeatCapacity(batchRequestDTO.getMaximumSeatCapacity());
             }
 
         }
@@ -126,34 +143,34 @@ public class BatchService
         if(existingBatch.getBatchStatus().equals("CANCELLED") )
         {
             existingBatch.setBatchStatus("UPCOMING");
-            if(batch.getStartTime() != null)
+            if(batchRequestDTO.getStartTime() != null)
             {
-                existingBatch.setStartTime(batch.getStartTime());
+                existingBatch.setStartTime(batchRequestDTO.getStartTime());
             }
 
-            if(batch.getEndTime() != null)
+            if(batchRequestDTO.getEndTime() != null)
             {
-                existingBatch.setEndTime(batch.getEndTime()) ;
+                existingBatch.setEndTime(batchRequestDTO.getEndTime()) ;
             }
 
-            if(batch.getStartDate() != null)
+            if(batchRequestDTO.getStartDate() != null)
             {
-                existingBatch.setStartDate(batch.getStartDate());
+                existingBatch.setStartDate(batchRequestDTO.getStartDate());
             }
 
-            if(batch.getEndDate() != null)
+            if(batchRequestDTO.getEndDate() != null)
             {
-                existingBatch.setEndDate(batch.getEndDate());
+                existingBatch.setEndDate(batchRequestDTO.getEndDate());
             }
 
-            if(batch.getBatchSlot() != null)
+            if(batchRequestDTO.getBatchSlot() != null)
             {
-                existingBatch.setBatchSlot(batch.getBatchSlot());
+                existingBatch.setBatchSlot(batchRequestDTO.getBatchSlot());
             }
 
-            if(batch.getMaximumSeatCapacity() != null)
+            if(batchRequestDTO.getMaximumSeatCapacity() != null)
             {
-                existingBatch.setMaximumSeatCapacity(batch.getMaximumSeatCapacity());
+                existingBatch.setMaximumSeatCapacity(batchRequestDTO.getMaximumSeatCapacity());
             }
         }
 
