@@ -4,6 +4,7 @@ import com.academic.academicenrollment.dto.CourseRequestDTO;
 import com.academic.academicenrollment.dto.CourseResponseDTO;
 import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.service.CourseService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class CourseController
     }
 
     @PostMapping
-    public ResponseEntity<CourseResponseDTO> createCourse(@RequestBody CourseRequestDTO courseRequestDTO)
+    public ResponseEntity<CourseResponseDTO> createCourse(@Valid @RequestBody CourseRequestDTO courseRequestDTO)
     {
         Course course1 = courseService.createCourse(courseRequestDTO);
 
@@ -71,7 +72,7 @@ public class CourseController
     }
 
     @PatchMapping("/patch/{courseId}")
-    public ResponseEntity<CourseResponseDTO> updateCourseFields(@RequestBody CourseRequestDTO courseRequestDTO ,
+    public ResponseEntity<CourseResponseDTO> updateCourseFields(@Valid @RequestBody CourseRequestDTO courseRequestDTO ,
                                                      @PathVariable int courseId)
     {
         Course course1 = courseService.updateCourseFields(courseRequestDTO,courseId);

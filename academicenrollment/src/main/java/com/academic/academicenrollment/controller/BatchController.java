@@ -4,6 +4,7 @@ import com.academic.academicenrollment.dto.BatchRequestDTO;
 import com.academic.academicenrollment.dto.BatchResponseDTO;
 import com.academic.academicenrollment.entity.Batch;
 import com.academic.academicenrollment.service.BatchService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class BatchController
     }
 
     @PostMapping("/post/{courseId}")
-    public ResponseEntity<BatchResponseDTO> registerBatch(@RequestBody BatchRequestDTO batchRequestDTO, @PathVariable Integer courseId)
+    public ResponseEntity<BatchResponseDTO> registerBatch(@Valid @RequestBody BatchRequestDTO batchRequestDTO, @PathVariable Integer courseId)
     {
         Batch batch1 = batchService.createBatch(batchRequestDTO, courseId );
 
@@ -105,7 +106,7 @@ public class BatchController
     }
 
     @PatchMapping("/patch/{batchId}")
-    public ResponseEntity<BatchResponseDTO> updateBatchFields(@RequestBody BatchRequestDTO batchRequestDTO, @PathVariable int batchId)
+    public ResponseEntity<BatchResponseDTO> updateBatchFields(@Valid @RequestBody BatchRequestDTO batchRequestDTO, @PathVariable int batchId)
     {
         Batch batch1 = batchService.updateBatchFields(batchRequestDTO, batchId);
 
