@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.CourseRequestDTO;
 import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.repository.CourseRepository;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,14 @@ public class CourseService
         this.courseRepository = courseRepository;
     }
 
-    public Course createCourse(Course course )
+    public Course createCourse(CourseRequestDTO courseRequestDTO )
     {
+        Course course = new Course();
+
+        course.setCourseName(courseRequestDTO.getCourseName());
+        course.setDuration(courseRequestDTO.getDuration());
+        course.setDescription(courseRequestDTO.getDescription());
+
         return courseRepository.save(course);
     }
 
@@ -37,26 +44,26 @@ public class CourseService
         return courseRepository.findByCourseName(courseName);
     }
 
-    public Course updateCourseFields(Course course, Integer courseId)
+    public Course updateCourseFields(CourseRequestDTO courseRequestDTO, Integer courseId)
     {
         Optional<Course > optionalCourse;
         optionalCourse = courseRepository.findById(courseId);
 
         Course existingCourse = optionalCourse.orElseThrow();
 
-        if(course.getCourseName() != null)
+        if(courseRequestDTO.getCourseName() != null)
         {
-            existingCourse.setCourseName(course.getCourseName());
+            existingCourse.setCourseName(courseRequestDTO.getCourseName());
         }
 
-        if(course.getDuration() != null)
+        if(courseRequestDTO.getDuration() != null)
         {
-            existingCourse.setDuration(course.getDuration());
+            existingCourse.setDuration(courseRequestDTO.getDuration());
         }
 
-        if(course.getDescription() != null)
+        if(courseRequestDTO.getDescription() != null)
         {
-            existingCourse.setDescription(course.getDescription());
+            existingCourse.setDescription(courseRequestDTO.getDescription());
         }
 
         return courseRepository.save(existingCourse);

@@ -1,11 +1,14 @@
 package com.academic.academicenrollment.controller;
 
+import com.academic.academicenrollment.dto.CourseRequestDTO;
+import com.academic.academicenrollment.dto.CourseResponseDTO;
 import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.service.CourseService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -20,42 +23,63 @@ public class CourseController
     }
 
     @PostMapping
-    public ResponseEntity<Course> createCourse(@RequestBody Course course)
+    public ResponseEntity<CourseResponseDTO> createCourse(@RequestBody CourseRequestDTO courseRequestDTO)
     {
-        Course course1 = courseService.createCourse(course);
+        Course course1 = courseService.createCourse(courseRequestDTO);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(course1);
+        CourseResponseDTO courseResponseDTO = new CourseResponseDTO(course1.getCourseId(),course1.getCourseName(),
+                course1.getDuration(),course1.getDescription());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(courseResponseDTO);
     }
 
     @GetMapping
-    public ResponseEntity<List<Course>> getAllCourse()
+    public ResponseEntity<List<CourseResponseDTO>> getAllCourse()
     {
         List<Course> course1 = courseService.getAllCourses();
 
-        return ResponseEntity.status(HttpStatus.OK).body(course1);
+        List<CourseResponseDTO> courseResponseDTOS = new ArrayList<>();
+
+        for(Course course : course1)
+        {
+            CourseResponseDTO courseResponseDTO = new CourseResponseDTO(course.getCourseId(),course.getCourseName(),
+                    course.getDuration(),course.getDescription());
+            courseResponseDTOS.add(courseResponseDTO);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(courseResponseDTOS);
     }
 
     @GetMapping("/{courseId}")
-    public ResponseEntity<Course > getCourseById(@PathVariable int courseId)
+    public ResponseEntity<CourseResponseDTO > getCourseById(@PathVariable int courseId)
     {
         Course course1 = courseService.getCourseById(courseId).orElseThrow();
 
-        return ResponseEntity.status(HttpStatus.OK).body(course1);
+        CourseResponseDTO courseResponseDTO = new CourseResponseDTO(course1.getCourseId(),course1.getCourseName(),
+                course1.getDuration(),course1.getDescription());
+
+        return ResponseEntity.status(HttpStatus.OK).body(courseResponseDTO);
     }
 
     @GetMapping("/name/{courseName}")
-    public ResponseEntity<Course > getCourseByName(@PathVariable String courseName)
+    public ResponseEntity<CourseResponseDTO > getCourseByName(@PathVariable String courseName)
     {
         Course course1 = courseService.getCourseByName(courseName).orElseThrow();
-        return ResponseEntity.status(HttpStatus.OK).body(course1);
+
+        CourseResponseDTO courseResponseDTO = new CourseResponseDTO(course1.getCourseId(),course1.getCourseName(),
+                course1.getDuration(),course1.getDescription());
+        return ResponseEntity.status(HttpStatus.OK).body(courseResponseDTO);
     }
 
     @PatchMapping("/patch/{courseId}")
-    public ResponseEntity<Course> updateCourseFields(@RequestBody Course course ,
+    public ResponseEntity<CourseResponseDTO> updateCourseFields(@RequestBody CourseRequestDTO courseRequestDTO ,
                                                      @PathVariable int courseId)
     {
-        Course course1 = courseService.updateCourseFields(course,courseId);
-        return ResponseEntity.status(HttpStatus.OK).body(course1);
+        Course course1 = courseService.updateCourseFields(courseRequestDTO,courseId);
+
+        CourseResponseDTO courseResponseDTO = new CourseResponseDTO(course1.getCourseId(),course1.getCourseName(),
+                course1.getDuration(),course1.getDescription());
+
+        return ResponseEntity.status(HttpStatus.OK).body(courseResponseDTO);
     }
 
 
