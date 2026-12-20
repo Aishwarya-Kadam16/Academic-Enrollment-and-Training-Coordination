@@ -1,7 +1,12 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.EnrollmentRequestDTO;
+import com.academic.academicenrollment.entity.Batch;
 import com.academic.academicenrollment.entity.Enrollment;
+import com.academic.academicenrollment.entity.Student;
+import com.academic.academicenrollment.repository.BatchRepository;
 import com.academic.academicenrollment.repository.EnrollmentRepository;
+import com.academic.academicenrollment.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -12,17 +17,31 @@ import java.util.Optional;
 public class EnrollmentService
 {
     private EnrollmentRepository enrollmentRepository;
+    private StudentRepository studentRepository;
+    private BatchRepository batchRepository;
 
-    public EnrollmentService(EnrollmentRepository enrollmentRepository)
+    public EnrollmentService(EnrollmentRepository enrollmentRepository,
+                             StudentRepository studentRepository,
+                             BatchRepository batchRepository)
     {
         this.enrollmentRepository = enrollmentRepository;
+        this.studentRepository = studentRepository;
+        this.batchRepository = batchRepository;
     }
 
-    public Enrollment createEnrollment(Enrollment enrollment)
+    public Enrollment createEnrollment(EnrollmentRequestDTO enrollmentRequestDTO,Integer studentId,
+                                       Integer batchId)
     {
+        Enrollment enrollment = new Enrollment();
+
+        Student student = studentRepository.findById(studentId).orElseThrow();
+        Batch batch = batchRepository.findById(batchId ).orElseThrow();
         enrollment.setEnrollmentStatus("PENDING");
 
         enrollment.setEnrollmentDate(LocalDate.now());
+        enrollment.setCompletionStatus(enrollmentRequestDTO.getCompletionStatus());
+        enrollment.setStudent(student);
+        enrollment.setBatch(batch);
         return enrollmentRepository.save(enrollment);
     }
 
@@ -63,20 +82,16 @@ public class EnrollmentService
         return enrollmentRepository.findByBatch_BatchId(batchId);
     }
 
-    public Enrollment updateEnrollmentFields(Enrollment enrollment , Integer enrollmentId)
+    public Enrollment updateEnrollmentFields(EnrollmentRequestDTO enrollmentRequestDTO , Integer enrollmentId)
     {
         Optional<Enrollment > enrollmentOptional = enrollmentRepository.findById(enrollmentId);
 
+
         Enrollment existingEnrollment = enrollmentOptional.orElseThrow();
 
-        if(enrollment.getEnrollmentDate() != null)
+        if(enrollmentRequestDTO.getCompletionStatus() != null)
         {
-            existingEnrollment.setEnrollmentDate(enrollment.getEnrollmentDate());
-        }
-
-        if(enrollment.getCompletionStatus() != null)
-        {
-            existingEnrollment.setCompletionStatus(enrollment.getCompletionStatus());
+            existingEnrollment.setCompletionStatus(enrollmentRequestDTO.getCompletionStatus());
         }
 
         return enrollmentRepository.save(existingEnrollment);
