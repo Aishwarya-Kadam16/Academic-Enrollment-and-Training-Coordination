@@ -1,11 +1,14 @@
 package com.academic.academicenrollment.controller;
 
+import com.academic.academicenrollment.dto.TrainerRequestDTO;
+import com.academic.academicenrollment.dto.TrainerResponseDTO;
 import com.academic.academicenrollment.entity.Trainer;
 import com.academic.academicenrollment.service.TrainerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.lang.Boolean;
 import java.util.Optional;
@@ -22,34 +25,65 @@ public class TrainerController
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Trainer> createTrainer(@RequestBody Trainer trainer)
+    public ResponseEntity<TrainerResponseDTO> createTrainer(@RequestBody TrainerRequestDTO trainerRequestDTO)
     {
-        Trainer trainer1 = trainerService.registerTrainer(trainer);
-        return ResponseEntity.status(HttpStatus.CREATED).body(trainer1);
+        Trainer trainer1 = trainerService.registerTrainer(trainerRequestDTO);
+
+        TrainerResponseDTO trainerResponseDTO = new TrainerResponseDTO(trainer1.getTrainerId(),
+                trainer1.getTrainerName(),trainer1.getPhoneNumber(),trainer1.getEmail(),
+                trainer1.getEducationBackground(),trainer1.getJoiningDate(),
+                trainer1.getPreviousWorkExperience());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(trainerResponseDTO);
     }
 
     @GetMapping
-    public ResponseEntity<List<Trainer>> getAllTrainers()
+    public ResponseEntity<List<TrainerResponseDTO>> getAllTrainers()
     {
         List<Trainer> trainer1 = trainerService.getAllTrainers();
 
-        return ResponseEntity.status(HttpStatus.OK).body(trainer1);
+        List<TrainerResponseDTO> trainerResponseDTOS = new ArrayList<>();
+
+        for(Trainer trainer : trainer1)
+        {
+            TrainerResponseDTO trainerResponseDTO = new TrainerResponseDTO(trainer.getTrainerId(),
+                    trainer.getTrainerName(),trainer.getPhoneNumber(),trainer.getEmail(),
+                    trainer.getEducationBackground(),trainer.getJoiningDate(),
+                    trainer.getPreviousWorkExperience());
+
+            trainerResponseDTOS.add(trainerResponseDTO);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(trainerResponseDTOS);
     }
 
     @GetMapping("/Id/{trainerId}")
-    public ResponseEntity<Trainer> getTrainerById(@PathVariable Integer trainerId)
+    public ResponseEntity<TrainerResponseDTO> getTrainerById(@PathVariable Integer trainerId)
     {
         Trainer trainer1 = trainerService.getTrainerById(trainerId).orElseThrow();
 
-        return ResponseEntity.status(HttpStatus.OK).body(trainer1);
+        TrainerResponseDTO trainerResponseDTO = new TrainerResponseDTO(trainer1.getTrainerId(),
+                trainer1.getTrainerName(),trainer1.getPhoneNumber(),trainer1.getEmail(),
+                trainer1.getEducationBackground(),trainer1.getJoiningDate(),
+                trainer1.getPreviousWorkExperience());
+        return ResponseEntity.status(HttpStatus.OK).body(trainerResponseDTO);
     }
 
     @GetMapping("/Name/{trainerName}")
-    public ResponseEntity<List<Trainer>> getTrainerByName(@PathVariable String trainerName)
+    public ResponseEntity<List<TrainerResponseDTO>> getTrainerByName(@PathVariable String trainerName)
     {
         List<Trainer> trainer1 = trainerService.getTrainerByName(trainerName);
 
-        return ResponseEntity.status(HttpStatus.OK).body(trainer1);
+        List<TrainerResponseDTO> trainerResponseDTOS = new ArrayList<>();
+
+        for(Trainer trainer : trainer1)
+        {
+            TrainerResponseDTO trainerResponseDTO = new TrainerResponseDTO(trainer.getTrainerId(),
+                    trainer.getTrainerName(),trainer.getPhoneNumber(),trainer.getEmail(),
+                    trainer.getEducationBackground(),trainer.getJoiningDate(),trainer.getPreviousWorkExperience());
+
+            trainerResponseDTOS.add(trainerResponseDTO);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(trainerResponseDTOS);
     }
 
     @GetMapping("/Email/{email}")
@@ -69,18 +103,27 @@ public class TrainerController
     }
 
     @PutMapping("/update/{trainerId}")
-    public ResponseEntity<Trainer> updateTrainer(@RequestBody Trainer trainer,
+    public ResponseEntity<TrainerResponseDTO> updateTrainer(@RequestBody TrainerRequestDTO trainerRequestDTO,
                                                  @PathVariable Integer trainerId)
     {
-        Trainer trainer1 = trainerService.updateTrainer(trainer,trainerId);
-        return ResponseEntity.status(HttpStatus.OK).body(trainer1);
+        Trainer trainer1 = trainerService.updateTrainer(trainerRequestDTO,trainerId);
+
+        TrainerResponseDTO trainerResponseDTO = new TrainerResponseDTO(trainer1.getTrainerId(),
+                trainer1.getTrainerName(),trainer1.getPhoneNumber(),trainer1.getEmail(),
+                trainer1.getEducationBackground(),trainer1.getJoiningDate(),trainer1.getPreviousWorkExperience());
+
+        return ResponseEntity.status(HttpStatus.OK).body(trainerResponseDTO);
     }
 
     @PatchMapping("/patch/{trainerId}")
-    public ResponseEntity<Trainer> patchTrainer(@RequestBody Trainer trainer,
+    public ResponseEntity<TrainerResponseDTO> patchTrainer(@RequestBody TrainerRequestDTO trainerRequestDTO,
                                                 @PathVariable Integer trainerId)
     {
-        Trainer trainer1 = trainerService.patchTrainer(trainer,trainerId);
-        return ResponseEntity.status(HttpStatus.OK).body(trainer1);
+        Trainer trainer1 = trainerService.patchTrainer(trainerRequestDTO,trainerId);
+        TrainerResponseDTO trainerResponseDTO = new TrainerResponseDTO(trainer1.getTrainerId(),
+                trainer1.getTrainerName(),trainer1.getPhoneNumber(),trainer1.getEmail(),
+                trainer1.getEducationBackground(),trainer1.getJoiningDate(),trainer1.getPreviousWorkExperience());
+
+        return ResponseEntity.status(HttpStatus.OK).body(trainerResponseDTO);
     }
 }

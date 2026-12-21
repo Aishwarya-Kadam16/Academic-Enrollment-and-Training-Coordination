@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.TrainerRequestDTO;
 import com.academic.academicenrollment.entity.Trainer;
 import com.academic.academicenrollment.repository.TrainerRepository;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,16 @@ public class TrainerService
         this.trainerRepository = trainerRepository;
     }
 
-    public Trainer registerTrainer(Trainer trainer)
+    public Trainer registerTrainer(TrainerRequestDTO trainerRequestDTO)
     {
+        Trainer trainer = new Trainer();
+
+        trainer.setTrainerName(trainerRequestDTO.getTrainerName());
+        trainer.setPhoneNumber(trainerRequestDTO.getPhoneNumber());
+        trainer.setEmail(trainerRequestDTO.getEmail());
+        trainer.setEducationBackground(trainerRequestDTO.getEducationBackground());
+        trainer.setJoiningDate(trainerRequestDTO.getJoiningDate());
+        trainer.setPreviousWorkExperience(trainerRequestDTO.getPreviousWorkExperience());
         Trainer trainer1 = trainerRepository.save(trainer);
 
         return trainer1;
@@ -54,56 +63,56 @@ public class TrainerService
 
     }
 
-    public Trainer updateTrainer(Trainer trainer, Integer trainerId)
+    public Trainer updateTrainer(TrainerRequestDTO trainerRequestDTO, Integer trainerId)
     {
         Optional<Trainer> optionalTrainer = trainerRepository.findById(trainerId);
 
         Trainer existingTrainer = optionalTrainer.orElseThrow();
 
-        existingTrainer.setTrainerName(trainer.getTrainerName());
-        existingTrainer.setPhoneNumber(trainer.getPhoneNumber());
-        existingTrainer.setEmail(trainer.getEmail());
-        existingTrainer.setEducationBackground(trainer.getEducationBackground());
-        existingTrainer.setJoiningDate(trainer.getJoiningDate());
-        existingTrainer.setPreviousWorkExperience(trainer.getPreviousWorkExperience());
+        existingTrainer.setTrainerName(trainerRequestDTO.getTrainerName());
+        existingTrainer.setPhoneNumber(trainerRequestDTO.getPhoneNumber());
+        existingTrainer.setEmail(trainerRequestDTO.getEmail());
+        existingTrainer.setEducationBackground(trainerRequestDTO.getEducationBackground());
+        existingTrainer.setJoiningDate(trainerRequestDTO.getJoiningDate());
+        existingTrainer.setPreviousWorkExperience(trainerRequestDTO.getPreviousWorkExperience());
 
         return trainerRepository.save(existingTrainer);
     }
 
-    public Trainer patchTrainer(Trainer trainer, Integer trainerId)
+    public Trainer patchTrainer(TrainerRequestDTO trainerRequestDTO, Integer trainerId)
     {
         Optional<Trainer> optionalTrainer = trainerRepository.findById(trainerId);
 
         Trainer existingTrainer = optionalTrainer.orElseThrow();
 
-        if(trainer.getTrainerName()!= null)
+        if(trainerRequestDTO.getTrainerName()!= null)
         {
-            existingTrainer.setTrainerName(trainer.getTrainerName());
+            existingTrainer.setTrainerName(trainerRequestDTO.getTrainerName());
         }
 
-        if(trainer.getPhoneNumber() != null)
+        if(trainerRequestDTO.getPhoneNumber() != null)
         {
-            existingTrainer.setPhoneNumber(trainer.getPhoneNumber());
+            existingTrainer.setPhoneNumber(trainerRequestDTO.getPhoneNumber());
         }
 
-        if(trainer.getEmail() != null)
+        if(trainerRequestDTO.getEmail() != null)
         {
-            existingTrainer.setEmail(trainer.getEmail());
+            existingTrainer.setEmail(trainerRequestDTO.getEmail());
         }
 
-        if(trainer.getEducationBackground() != null)
+        if(trainerRequestDTO.getEducationBackground() != null)
         {
-            existingTrainer.setEducationBackground(trainer.getEducationBackground());
+            existingTrainer.setEducationBackground(trainerRequestDTO.getEducationBackground());
         }
 
-        if(trainer.getJoiningDate() != null)
+        if(trainerRequestDTO.getJoiningDate() != null)
         {
-            existingTrainer.setJoiningDate(trainer.getJoiningDate());
+            existingTrainer.setJoiningDate(trainerRequestDTO.getJoiningDate());
         }
 
-        if(trainer.getPreviousWorkExperience() != null)
+        if(trainerRequestDTO.getPreviousWorkExperience() != null)
         {
-            existingTrainer.setPreviousWorkExperience(trainer.getPreviousWorkExperience());
+            existingTrainer.setPreviousWorkExperience(trainerRequestDTO.getPreviousWorkExperience());
         }
 
         return trainerRepository.save(existingTrainer);
