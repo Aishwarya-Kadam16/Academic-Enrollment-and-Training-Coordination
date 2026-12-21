@@ -15,11 +15,11 @@ public class BatchTrainer
 
     @MapsId("batchId")
     @ManyToOne
-    @JoinColumn(name = "batchId")
+    @JoinColumn(name = "batch_id")
     private Batch batch;
 
     @MapsId("trainerId")
     @ManyToOne
-    @JoinColumn(name = "trainerId")
+    @JoinColumn(name = "trainer_id")
     private Trainer trainer;
 }
