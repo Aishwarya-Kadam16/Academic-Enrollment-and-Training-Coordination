@@ -19,10 +19,12 @@ public class AttendanceController
         this.attendanceService = attendanceService;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<Attendance> markAttendance(@RequestBody Attendance attendance)
+    @PostMapping("/post/{studentId}/{batchId}")
+    public ResponseEntity<Attendance> markAttendance(@RequestBody Attendance attendance,
+                                                     @PathVariable Integer studentId,
+                                                     @PathVariable Integer batchId)
     {
-        Attendance attendance1 = attendanceService.markAttendance(attendance);
+        Attendance attendance1 = attendanceService.markAttendance(attendance,studentId,batchId);
         return ResponseEntity.status(HttpStatus.CREATED).body(attendance1);
     }
 
@@ -44,7 +46,7 @@ public class AttendanceController
     public ResponseEntity<Void> deleteAttendance(@PathVariable Integer attendanceId)
     {
         attendanceService.deleteAttendance(attendanceId);
-        return ResponseEntity.status(HttpStatus.OK).build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @PutMapping("/update/{attendanceId}")

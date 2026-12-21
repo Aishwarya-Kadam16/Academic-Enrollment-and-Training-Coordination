@@ -1,7 +1,11 @@
 package com.academic.academicenrollment.service;
 
 import com.academic.academicenrollment.entity.Attendance;
+import com.academic.academicenrollment.entity.Batch;
+import com.academic.academicenrollment.entity.Student;
 import com.academic.academicenrollment.repository.AttendanceRepository;
+import com.academic.academicenrollment.repository.BatchRepository;
+import com.academic.academicenrollment.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,16 +15,28 @@ import java.util.Optional;
 public class AttendanceService
 {
     private AttendanceRepository attendanceRepository;
+    private StudentRepository studentRepository;
+    private BatchRepository batchRepository;
 
-    public AttendanceService(AttendanceRepository attendanceRepository)
+    public AttendanceService(AttendanceRepository attendanceRepository,
+                             StudentRepository studentRepository,
+                             BatchRepository batchRepository)
     {
         this.attendanceRepository = attendanceRepository;
+        this.studentRepository = studentRepository;
+        this.batchRepository = batchRepository;
     }
 
-    public Attendance markAttendance(Attendance attendance)
+    public Attendance markAttendance(Attendance attendance,
+                                     Integer studentId, Integer batchId)
     {
-        Attendance attendance1 = attendanceRepository.save(attendance);
-        return attendance1;
+        Student student = studentRepository.findById(studentId).orElseThrow();
+        Batch batch = batchRepository.findById(batchId).orElseThrow();
+
+        attendance.setStudent(student);
+        attendance.setBatch(batch);
+
+        return attendanceRepository.save(attendance);
     }
 
     public List<Attendance> getAllAttendance()
