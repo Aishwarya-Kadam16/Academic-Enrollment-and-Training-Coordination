@@ -14,11 +14,11 @@ public class CourseTrainer
 
     @MapsId("courseId")
     @ManyToOne
-    @JoinColumn(name = "courseId")
+    @JoinColumn(name = "course_Id")
     private Course course;
 
     @MapsId("trainerId")
     @ManyToOne
-    @JoinColumn(name = "trainerId")
+    @JoinColumn(name = "trainer_Id")
     private Trainer trainer;
 }
