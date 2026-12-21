@@ -4,6 +4,7 @@ import com.academic.academicenrollment.dto.TrainerRequestDTO;
 import com.academic.academicenrollment.dto.TrainerResponseDTO;
 import com.academic.academicenrollment.entity.Trainer;
 import com.academic.academicenrollment.service.TrainerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +26,7 @@ public class TrainerController
     }
 
     @PostMapping("/create")
-    public ResponseEntity<TrainerResponseDTO> createTrainer(@RequestBody TrainerRequestDTO trainerRequestDTO)
+    public ResponseEntity<TrainerResponseDTO> createTrainer(@Valid @RequestBody TrainerRequestDTO trainerRequestDTO)
     {
         Trainer trainer1 = trainerService.registerTrainer(trainerRequestDTO);
 
@@ -103,7 +104,7 @@ public class TrainerController
     }
 
     @PutMapping("/update/{trainerId}")
-    public ResponseEntity<TrainerResponseDTO> updateTrainer(@RequestBody TrainerRequestDTO trainerRequestDTO,
+    public ResponseEntity<TrainerResponseDTO> updateTrainer(@Valid @RequestBody TrainerRequestDTO trainerRequestDTO,
                                                  @PathVariable Integer trainerId)
     {
         Trainer trainer1 = trainerService.updateTrainer(trainerRequestDTO,trainerId);
