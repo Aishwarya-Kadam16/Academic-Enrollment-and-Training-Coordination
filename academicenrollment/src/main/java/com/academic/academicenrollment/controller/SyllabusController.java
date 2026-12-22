@@ -19,10 +19,12 @@ public class SyllabusController
         this.syllabusService = syllabusService;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<Syllabus> createSyllabus(@RequestBody Syllabus syllabus)
+    @PostMapping("/post/{courseId}/{trainerId}")
+    public ResponseEntity<Syllabus> createSyllabus(@RequestBody Syllabus syllabus,
+                                                   @PathVariable Integer courseId,
+                                                   @PathVariable Integer trainerId)
     {
-        Syllabus syllabus1 = syllabusService.createSyllabus(syllabus);
+        Syllabus syllabus1 = syllabusService.createSyllabus(syllabus, courseId , trainerId);
         return ResponseEntity.status(HttpStatus.CREATED).body(syllabus1);
     }
 

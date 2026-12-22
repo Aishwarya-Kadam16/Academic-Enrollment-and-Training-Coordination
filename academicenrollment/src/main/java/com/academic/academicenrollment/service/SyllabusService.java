@@ -1,7 +1,11 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.entity.Syllabus;
+import com.academic.academicenrollment.entity.Trainer;
+import com.academic.academicenrollment.repository.CourseRepository;
 import com.academic.academicenrollment.repository.SyllabusRepository;
+import com.academic.academicenrollment.repository.TrainerRepository;
 import lombok.Setter;
 import org.springframework.stereotype.Service;
 
@@ -13,16 +17,26 @@ import java.util.Optional;
 public class SyllabusService
 {
     private SyllabusRepository syllabusRepository;
+    private CourseRepository courseRepository;
+    private TrainerRepository trainerRepository;
 
-    public SyllabusService(SyllabusRepository syllabusRepository)
+    public SyllabusService(SyllabusRepository syllabusRepository,
+                           CourseRepository courseRepository,
+                           TrainerRepository trainerRepository)
     {
         this.syllabusRepository = syllabusRepository;
+        this.courseRepository = courseRepository;
+        this.trainerRepository = trainerRepository;
     }
 
-    public Syllabus createSyllabus(Syllabus syllabus)
+    public Syllabus createSyllabus(Syllabus syllabus, Integer courseId,Integer trainerId)
     {
-        Syllabus syllabus1 = syllabusRepository.save(syllabus);
-        return syllabus1;
+        Course course = courseRepository.findById(courseId).orElseThrow();
+        Trainer trainer = trainerRepository.findById(trainerId).orElseThrow();
+
+        syllabus.setCourse(course);
+        syllabus.setTrainer(trainer);
+        return syllabusRepository.save(syllabus);
     }
 
     public List<Syllabus> getAllSyllabus()
