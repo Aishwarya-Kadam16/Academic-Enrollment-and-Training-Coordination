@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.SyllabusRequestDTO;
 import com.academic.academicenrollment.entity.Course;
 import com.academic.academicenrollment.entity.Syllabus;
 import com.academic.academicenrollment.entity.Trainer;
@@ -29,11 +30,14 @@ public class SyllabusService
         this.trainerRepository = trainerRepository;
     }
 
-    public Syllabus createSyllabus(Syllabus syllabus, Integer courseId,Integer trainerId)
+    public Syllabus createSyllabus(SyllabusRequestDTO syllabusRequestDTO, Integer courseId, Integer trainerId)
     {
+        Syllabus syllabus = new Syllabus();
         Course course = courseRepository.findById(courseId).orElseThrow();
         Trainer trainer = trainerRepository.findById(trainerId).orElseThrow();
 
+        syllabus.setTopicName(syllabusRequestDTO.getTopicName());
+        syllabus.setTopicOrder(syllabusRequestDTO.getTopicOrder());
         syllabus.setCourse(course);
         syllabus.setTrainer(trainer);
         return syllabusRepository.save(syllabus);
@@ -55,32 +59,32 @@ public class SyllabusService
         syllabusRepository.deleteById(syllabusId);
     }
 
-    public Syllabus updateSyllabus(Syllabus syllabus, Integer syllabusId)
+    public Syllabus updateSyllabus(SyllabusRequestDTO syllabusRequestDTO, Integer syllabusId)
     {
         Optional<Syllabus> optionalSyllabus = syllabusRepository.findById(syllabusId);
 
         Syllabus exisingSyllabus = optionalSyllabus.orElseThrow();
 
-        exisingSyllabus.setTopicName(syllabus.getTopicName());
-        exisingSyllabus.setTopicOrder(syllabus.getTopicOrder());
+        exisingSyllabus.setTopicName(syllabusRequestDTO.getTopicName());
+        exisingSyllabus.setTopicOrder(syllabusRequestDTO.getTopicOrder());
 
         return syllabusRepository.save(exisingSyllabus);
     }
 
-    public Syllabus patchSyllabus(Syllabus syllabus, Integer syllabusId)
+    public Syllabus patchSyllabus(SyllabusRequestDTO syllabusRequestDTO, Integer syllabusId)
     {
         Optional<Syllabus> optionalSyllabus = syllabusRepository.findById(syllabusId);
 
         Syllabus exisingSyllabus = optionalSyllabus.orElseThrow();
 
-        if(syllabus.getTopicName() != null)
+        if(syllabusRequestDTO.getTopicName() != null)
         {
-            exisingSyllabus.setTopicName(syllabus.getTopicName());
+            exisingSyllabus.setTopicName(syllabusRequestDTO.getTopicName());
         }
 
-        if(syllabus.getTopicOrder() != null)
+        if(syllabusRequestDTO.getTopicOrder() != null)
         {
-            exisingSyllabus.setTopicOrder(syllabus.getTopicOrder());
+            exisingSyllabus.setTopicOrder(syllabusRequestDTO.getTopicOrder());
         }
         return syllabusRepository.save(exisingSyllabus);
     }
