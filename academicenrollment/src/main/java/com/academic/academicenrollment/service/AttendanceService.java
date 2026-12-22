@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.AttendanceRequestDTO;
 import com.academic.academicenrollment.entity.Attendance;
 import com.academic.academicenrollment.entity.Batch;
 import com.academic.academicenrollment.entity.Student;
@@ -27,12 +28,15 @@ public class AttendanceService
         this.batchRepository = batchRepository;
     }
 
-    public Attendance markAttendance(Attendance attendance,
+    public Attendance markAttendance(AttendanceRequestDTO attendanceRequestDTO,
                                      Integer studentId, Integer batchId)
     {
+        Attendance attendance = new Attendance();
         Student student = studentRepository.findById(studentId).orElseThrow();
         Batch batch = batchRepository.findById(batchId).orElseThrow();
 
+        attendance.setAttendanceDate(attendanceRequestDTO.getAttendanceDate());
+        attendance.setAttendanceStatus(attendanceRequestDTO.getAttendanceStatus());
         attendance.setStudent(student);
         attendance.setBatch(batch);
 
@@ -57,31 +61,31 @@ public class AttendanceService
         attendanceRepository.deleteById(attendanceId);
     }
 
-    public Attendance updateAttendance(Attendance attendance ,Integer attendanceId)
+    public Attendance updateAttendance(AttendanceRequestDTO attendanceRequestDTO ,Integer attendanceId)
     {
         Optional<Attendance> optionalAttendance = attendanceRepository.findById(attendanceId);
 
         Attendance existingAttendance = optionalAttendance.orElseThrow();
 
-        existingAttendance.setAttendanceDate(attendance.getAttendanceDate());
-        existingAttendance.setAttendanceStatus(attendance.getAttendanceStatus());
+        existingAttendance.setAttendanceDate(attendanceRequestDTO.getAttendanceDate());
+        existingAttendance.setAttendanceStatus(attendanceRequestDTO.getAttendanceStatus());
 
         return attendanceRepository.save(existingAttendance);
     }
 
-    public Attendance patchAttendance(Attendance attendance ,Integer attendanceId)
+    public Attendance patchAttendance(AttendanceRequestDTO attendanceRequestDTO ,Integer attendanceId)
     {
         Optional<Attendance> optionalAttendance = attendanceRepository.findById(attendanceId);
         Attendance existingAttendance = optionalAttendance.orElseThrow();
 
-        if(attendance.getAttendanceDate() != null)
+        if(attendanceRequestDTO.getAttendanceDate() != null)
         {
-            existingAttendance.setAttendanceDate(attendance.getAttendanceDate());
+            existingAttendance.setAttendanceDate(attendanceRequestDTO.getAttendanceDate());
         }
 
-        if(attendance.getAttendanceStatus() != null)
+        if(attendanceRequestDTO.getAttendanceStatus() != null)
         {
-            existingAttendance.setAttendanceStatus(attendance.getAttendanceStatus());
+            existingAttendance.setAttendanceStatus(attendanceRequestDTO.getAttendanceStatus());
         }
 
         return attendanceRepository.save(existingAttendance);

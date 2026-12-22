@@ -1,11 +1,14 @@
 package com.academic.academicenrollment.controller;
 
+import com.academic.academicenrollment.dto.AttendanceRequestDTO;
+import com.academic.academicenrollment.dto.AttendanceResponseDTO;
 import com.academic.academicenrollment.entity.Attendance;
 import com.academic.academicenrollment.service.AttendanceService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -20,26 +23,45 @@ public class AttendanceController
     }
 
     @PostMapping("/post/{studentId}/{batchId}")
-    public ResponseEntity<Attendance> markAttendance(@RequestBody Attendance attendance,
+    public ResponseEntity<AttendanceResponseDTO> markAttendance(@RequestBody AttendanceRequestDTO attendanceRequestDTO,
                                                      @PathVariable Integer studentId,
                                                      @PathVariable Integer batchId)
     {
-        Attendance attendance1 = attendanceService.markAttendance(attendance,studentId,batchId);
-        return ResponseEntity.status(HttpStatus.CREATED).body(attendance1);
+        Attendance attendance1 = attendanceService.markAttendance(attendanceRequestDTO,studentId,batchId);
+
+        AttendanceResponseDTO attendanceResponseDTO = new AttendanceResponseDTO(attendance1.getAttendanceId(),
+                attendance1.getAttendanceDate(),attendance1.getAttendanceStatus(),attendance1.getStudent(),
+                attendance1.getBatch());
+        return ResponseEntity.status(HttpStatus.CREATED).body(attendanceResponseDTO);
     }
 
     @GetMapping("/getAll")
-    public ResponseEntity<List<Attendance>> getAllAttendance()
+    public ResponseEntity<List<AttendanceResponseDTO>> getAllAttendance()
     {
         List<Attendance> attendanceList = attendanceService.getAllAttendance();
-        return ResponseEntity.status(HttpStatus.OK).body(attendanceList);
+
+        List<AttendanceResponseDTO> attendanceResponseDTOS = new ArrayList<>();
+
+        for(Attendance attendance1 : attendanceList)
+        {
+            AttendanceResponseDTO attendanceResponseDTO = new AttendanceResponseDTO(attendance1.getAttendanceId(),
+                    attendance1.getAttendanceDate(),attendance1.getAttendanceStatus(),attendance1.getStudent(),
+                    attendance1.getBatch());
+
+            attendanceResponseDTOS.add(attendanceResponseDTO);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(attendanceResponseDTOS);
     }
 
     @GetMapping("/get/{attendanceId}")
-    public ResponseEntity<Attendance> getAttendanceById(@PathVariable Integer attendanceId)
+    public ResponseEntity<AttendanceResponseDTO> getAttendanceById(@PathVariable Integer attendanceId)
     {
         Attendance attendance = attendanceService.getAttendanceById(attendanceId).orElseThrow();
-        return ResponseEntity.status(HttpStatus.OK).body(attendance);
+
+        AttendanceResponseDTO attendanceResponseDTO = new AttendanceResponseDTO(attendance.getAttendanceId(),
+                attendance.getAttendanceDate(),attendance.getAttendanceStatus(), attendance.getStudent(),
+                attendance.getBatch());
+        return ResponseEntity.status(HttpStatus.OK).body(attendanceResponseDTO);
     }
 
     @DeleteMapping("/delete/{attendanceId}")
@@ -50,18 +72,26 @@ public class AttendanceController
     }
 
     @PutMapping("/update/{attendanceId}")
-    public ResponseEntity<Attendance> updateAttendance(@RequestBody Attendance attendance,
+    public ResponseEntity<AttendanceResponseDTO> updateAttendance(@RequestBody AttendanceRequestDTO attendanceRequestDTO,
                                                        @PathVariable Integer attendanceId)
     {
-        Attendance attendance1 = attendanceService.updateAttendance(attendance,attendanceId);
-        return ResponseEntity.status(HttpStatus.OK).body(attendance1);
+        Attendance attendance1 = attendanceService.updateAttendance(attendanceRequestDTO,attendanceId);
+
+        AttendanceResponseDTO attendanceResponseDTO = new AttendanceResponseDTO(attendance1.getAttendanceId(),
+                attendance1.getAttendanceDate(),attendance1.getAttendanceStatus(),attendance1.getStudent(),
+                attendance1.getBatch());
+        return ResponseEntity.status(HttpStatus.OK).body(attendanceResponseDTO);
     }
 
     @PatchMapping("/patch/{attendanceId}")
-    public ResponseEntity<Attendance> patchAttendance(@RequestBody Attendance attendance,
+    public ResponseEntity<AttendanceResponseDTO> patchAttendance(@RequestBody AttendanceRequestDTO attendanceRequestDTO,
                                                       @PathVariable Integer attendanceId)
     {
-        Attendance attendance1 = attendanceService.patchAttendance(attendance,attendanceId);
-        return ResponseEntity.status(HttpStatus.OK).body(attendance1);
+        Attendance attendance1 = attendanceService.patchAttendance(attendanceRequestDTO,attendanceId);
+
+        AttendanceResponseDTO attendanceResponseDTO = new AttendanceResponseDTO(attendance1.getAttendanceId(),
+                attendance1.getAttendanceDate(),attendance1.getAttendanceStatus(),attendance1.getStudent(),
+                attendance1.getBatch());
+        return ResponseEntity.status(HttpStatus.OK).body(attendanceResponseDTO);
     }
 }
