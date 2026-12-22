@@ -4,6 +4,7 @@ import com.academic.academicenrollment.dto.AttendanceRequestDTO;
 import com.academic.academicenrollment.dto.AttendanceResponseDTO;
 import com.academic.academicenrollment.entity.Attendance;
 import com.academic.academicenrollment.service.AttendanceService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class AttendanceController
     }
 
     @PostMapping("/post/{studentId}/{batchId}")
-    public ResponseEntity<AttendanceResponseDTO> markAttendance(@RequestBody AttendanceRequestDTO attendanceRequestDTO,
+    public ResponseEntity<AttendanceResponseDTO> markAttendance(@Valid @RequestBody AttendanceRequestDTO attendanceRequestDTO,
                                                      @PathVariable Integer studentId,
                                                      @PathVariable Integer batchId)
     {
@@ -72,7 +73,7 @@ public class AttendanceController
     }
 
     @PutMapping("/update/{attendanceId}")
-    public ResponseEntity<AttendanceResponseDTO> updateAttendance(@RequestBody AttendanceRequestDTO attendanceRequestDTO,
+    public ResponseEntity<AttendanceResponseDTO> updateAttendance(@Valid @RequestBody AttendanceRequestDTO attendanceRequestDTO,
                                                        @PathVariable Integer attendanceId)
     {
         Attendance attendance1 = attendanceService.updateAttendance(attendanceRequestDTO,attendanceId);
