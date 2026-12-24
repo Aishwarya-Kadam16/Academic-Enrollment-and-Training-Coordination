@@ -1,7 +1,11 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.entity.Batch;
 import com.academic.academicenrollment.entity.FeedbackAndIssueReporting;
+import com.academic.academicenrollment.entity.Student;
+import com.academic.academicenrollment.repository.BatchRepository;
 import com.academic.academicenrollment.repository.FeedbackAndIssueReportingRepository;
+import com.academic.academicenrollment.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,16 +15,28 @@ import java.util.Optional;
 public class FeedbackAndIssueReportingService
 {
     private FeedbackAndIssueReportingRepository feedbackAndIssueReportingRepository;
+    private StudentRepository studentRepository;
+    private BatchRepository batchRepository;
 
-    public FeedbackAndIssueReportingService(FeedbackAndIssueReportingRepository feedbackAndIssueReportingRepository)
+    public FeedbackAndIssueReportingService(FeedbackAndIssueReportingRepository feedbackAndIssueReportingRepository,
+                                            StudentRepository studentRepository,
+                                            BatchRepository batchRepository)
     {
         this.feedbackAndIssueReportingRepository = feedbackAndIssueReportingRepository;
+        this.studentRepository = studentRepository;
+        this.batchRepository = batchRepository;
     }
 
-    public FeedbackAndIssueReporting createFeedback(FeedbackAndIssueReporting feedbackAndIssueReporting)
+    public FeedbackAndIssueReporting createFeedback(FeedbackAndIssueReporting feedbackAndIssueReporting,
+                                                    Integer studentId,
+                                                    Integer batchId)
     {
-        FeedbackAndIssueReporting feedbackAndIssueReporting1 = feedbackAndIssueReportingRepository.save(feedbackAndIssueReporting);
-        return feedbackAndIssueReporting1;
+        Student student = studentRepository.findById(studentId).orElseThrow();
+        Batch batch = batchRepository.findById(batchId).orElseThrow();
+        feedbackAndIssueReporting.setStudent(student);
+        feedbackAndIssueReporting.setBatch(batch);
+        feedbackAndIssueReportingRepository.save(feedbackAndIssueReporting);
+        return feedbackAndIssueReporting;
     }
 
     public List<FeedbackAndIssueReporting> findAllFeedbacks()

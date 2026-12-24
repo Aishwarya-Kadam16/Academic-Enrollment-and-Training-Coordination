@@ -20,10 +20,13 @@ public class FeedbackAndIssueReportingController
         this.feedbackAndIssueReportingService = feedbackAndIssueReportingService;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<FeedbackAndIssueReporting> createFeedback(@RequestBody FeedbackAndIssueReporting feedbackAndIssueReporting)
+    @PostMapping("/post/{studentId}/{batchId}")
+    public ResponseEntity<FeedbackAndIssueReporting> createFeedback(@RequestBody FeedbackAndIssueReporting feedbackAndIssueReporting,
+                                                                    @PathVariable Integer studentId,
+                                                                    @PathVariable Integer batchId)
     {
-        FeedbackAndIssueReporting feedbackAndIssueReporting1 = feedbackAndIssueReportingService.createFeedback(feedbackAndIssueReporting);
+        FeedbackAndIssueReporting feedbackAndIssueReporting1 = feedbackAndIssueReportingService.createFeedback(feedbackAndIssueReporting,
+                studentId,batchId);
         return ResponseEntity.status(HttpStatus.CREATED).body(feedbackAndIssueReporting1);
     }
 
