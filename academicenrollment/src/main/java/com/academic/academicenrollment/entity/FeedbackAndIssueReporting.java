@@ -22,6 +22,7 @@ public class FeedbackAndIssueReporting
 
     private Integer feedbackId;
     private String feedback;
+    private String issueDescription;
     private LocalDate submissionDate;
     private String status;
 
