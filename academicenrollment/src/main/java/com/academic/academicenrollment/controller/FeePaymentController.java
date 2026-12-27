@@ -19,10 +19,11 @@ public class FeePaymentController
         this.feePaymentService = feePaymentService;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<FeePayment> createFeePayment(@RequestBody FeePayment feePayment)
+    @PostMapping("/post/{enrollmentId}")
+    public ResponseEntity<FeePayment> createFeePayment(@RequestBody FeePayment feePayment,
+                                                       @PathVariable Integer enrollmentId)
     {
-        FeePayment feePayment1 = feePaymentService.createFeePayment(feePayment);
+        FeePayment feePayment1 = feePaymentService.createFeePayment(feePayment,enrollmentId);
         return ResponseEntity.status(HttpStatus.CREATED).body(feePayment1);
     }
 

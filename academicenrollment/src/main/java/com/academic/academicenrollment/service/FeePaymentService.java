@@ -1,6 +1,8 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.entity.Enrollment;
 import com.academic.academicenrollment.entity.FeePayment;
+import com.academic.academicenrollment.repository.EnrollmentRepository;
 import com.academic.academicenrollment.repository.FeePaymentRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,16 +13,20 @@ import java.util.Optional;
 public class FeePaymentService
 {
     private FeePaymentRepository feePaymentRepository;
+    private EnrollmentRepository enrollmentRepository;
 
-    public FeePaymentService(FeePaymentRepository feePaymentRepository)
+    public FeePaymentService(FeePaymentRepository feePaymentRepository,
+                             EnrollmentRepository enrollmentRepository)
     {
         this.feePaymentRepository = feePaymentRepository;
+        this.enrollmentRepository = enrollmentRepository;
     }
 
-    public FeePayment createFeePayment(FeePayment feePayment)
+    public FeePayment createFeePayment(FeePayment feePayment, Integer enrollmentId)
     {
-        FeePayment feePayment1  = feePaymentRepository.save(feePayment);
-        return feePayment1;
+        Enrollment enrollment = enrollmentRepository.findById(enrollmentId).orElseThrow();
+        feePayment.setEnrollment(enrollment);
+        return feePaymentRepository.save(feePayment);
     }
 
     public List<FeePayment> findAllPayment()
