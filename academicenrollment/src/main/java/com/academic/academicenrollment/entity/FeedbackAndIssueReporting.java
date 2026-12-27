@@ -30,8 +30,8 @@ public class FeedbackAndIssueReporting
     @JoinColumn(name = "studentId")
     private Student student;
 
-    @ManyToOne(optional = true)
-    @JoinColumn(name = "batchId", nullable = true)
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "batchId", nullable = false)
     private Batch batch;
 
 }

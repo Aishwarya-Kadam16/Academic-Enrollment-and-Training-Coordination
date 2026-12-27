@@ -1,5 +1,6 @@
 package com.academic.academicenrollment.service;
 
+import com.academic.academicenrollment.dto.FeedbackAndIssueReportingRequestDTO;
 import com.academic.academicenrollment.entity.Batch;
 import com.academic.academicenrollment.entity.FeedbackAndIssueReporting;
 import com.academic.academicenrollment.entity.Student;
@@ -8,6 +9,7 @@ import com.academic.academicenrollment.repository.FeedbackAndIssueReportingRepos
 import com.academic.academicenrollment.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,12 +29,18 @@ public class FeedbackAndIssueReportingService
         this.batchRepository = batchRepository;
     }
 
-    public FeedbackAndIssueReporting createFeedback(FeedbackAndIssueReporting feedbackAndIssueReporting,
+    public FeedbackAndIssueReporting createFeedback(FeedbackAndIssueReportingRequestDTO feedbackAndIssueReportingRequestDTO,
                                                     Integer studentId,
                                                     Integer batchId)
     {
         Student student = studentRepository.findById(studentId).orElseThrow();
         Batch batch = batchRepository.findById(batchId).orElseThrow();
+
+        FeedbackAndIssueReporting feedbackAndIssueReporting = new FeedbackAndIssueReporting();
+        feedbackAndIssueReporting.setFeedback(feedbackAndIssueReportingRequestDTO.getFeedback());
+        feedbackAndIssueReporting.setIssueDescription(feedbackAndIssueReportingRequestDTO.getIssueDescription());
+        feedbackAndIssueReporting.setSubmissionDate(LocalDate.now());
+        feedbackAndIssueReporting.setStatus("PENDING");
         feedbackAndIssueReporting.setStudent(student);
         feedbackAndIssueReporting.setBatch(batch);
         feedbackAndIssueReportingRepository.save(feedbackAndIssueReporting);
@@ -55,46 +63,34 @@ public class FeedbackAndIssueReportingService
         feedbackAndIssueReportingRepository.deleteById(feedbackId);
     }
 
-    public FeedbackAndIssueReporting updateFeedback(FeedbackAndIssueReporting feedbackAndIssueReporting,
+    public FeedbackAndIssueReporting updateFeedback(FeedbackAndIssueReportingRequestDTO feedbackAndIssueReportingRequestDTO,
                                                     Integer feedbackId)
     {
         Optional<FeedbackAndIssueReporting> optionalFeedbackAndIssueReporting = feedbackAndIssueReportingRepository.findById(feedbackId);
 
         FeedbackAndIssueReporting existingFeedback = optionalFeedbackAndIssueReporting.orElseThrow();
 
-        existingFeedback.setFeedback(feedbackAndIssueReporting.getFeedback());
-        existingFeedback.setIssueDescription(feedbackAndIssueReporting.getIssueDescription());
-        existingFeedback.setSubmissionDate(feedbackAndIssueReporting.getSubmissionDate());
-        existingFeedback.setStatus(feedbackAndIssueReporting.getStatus());
+        existingFeedback.setFeedback(feedbackAndIssueReportingRequestDTO.getFeedback());
+        existingFeedback.setIssueDescription(feedbackAndIssueReportingRequestDTO.getIssueDescription());
 
         return feedbackAndIssueReportingRepository.save(existingFeedback);
     }
 
-    public FeedbackAndIssueReporting patchFeedback(FeedbackAndIssueReporting feedbackAndIssueReporting,
+    public FeedbackAndIssueReporting patchFeedback(FeedbackAndIssueReportingRequestDTO feedbackAndIssueReportingRequestDTO,
                                                     Integer feedbackId)
     {
         Optional<FeedbackAndIssueReporting> optionalFeedbackAndIssueReporting = feedbackAndIssueReportingRepository.findById(feedbackId);
 
         FeedbackAndIssueReporting existingFeedback = optionalFeedbackAndIssueReporting.orElseThrow();
 
-        if(feedbackAndIssueReporting.getFeedback() != null)
+        if(feedbackAndIssueReportingRequestDTO.getFeedback() != null)
         {
-            existingFeedback.setFeedback(feedbackAndIssueReporting.getFeedback());
+            existingFeedback.setFeedback(feedbackAndIssueReportingRequestDTO.getFeedback());
         }
 
-        if(feedbackAndIssueReporting.getIssueDescription() != null)
+        if(feedbackAndIssueReportingRequestDTO.getIssueDescription() != null)
         {
-            existingFeedback.setIssueDescription(feedbackAndIssueReporting.getIssueDescription());
-        }
-
-        if(feedbackAndIssueReporting.getSubmissionDate() != null)
-        {
-            existingFeedback.setSubmissionDate(feedbackAndIssueReporting.getSubmissionDate());
-        }
-
-        if(feedbackAndIssueReporting.getStatus() != null)
-        {
-            existingFeedback.setStatus(feedbackAndIssueReporting.getStatus());
+            existingFeedback.setIssueDescription(feedbackAndIssueReportingRequestDTO.getIssueDescription());
         }
 
         return feedbackAndIssueReportingRepository.save(existingFeedback);
