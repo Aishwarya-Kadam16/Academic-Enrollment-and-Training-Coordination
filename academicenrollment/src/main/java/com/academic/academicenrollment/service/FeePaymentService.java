@@ -69,8 +69,6 @@ public class FeePaymentService
             existingPayment.setAmountPaid(feePayment.getAmountPaid());
         }
 
-
-
         return feePaymentRepository.save(existingPayment);
     }
 }
